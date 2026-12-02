@@ -96,6 +96,7 @@ All the scripts can be run with `pdm run <script-name>` after you ran `pdm insta
 - `copy-out <albums|group> <dest>`: Copies the albums tree or one preset group into `<dest>`, merging official+unofficial into a single tree (symlinks dereferenced to real files)
 - `thumbnails-generate`: Generates all thumbnails with dates
 - `thumbnails-old`: Generates the older style of thumbnails
+- `date-image <image> <date-string...>`: Draws a date string onto a single image (same rendering as `thumbnails-generate`) and saves it as `<image-stem> <date-string>.jpg`. Options: `--font <file>` (defaults to the project's configured font; a bare filename is also looked up in `fonts/`), `--out-dir <dir>` (defaults to the current directory)
 #### New batch
 - `inputs-pull`: Pulls all input files (config.toml, setlists, data, images, custom, unofficialV3, etc.) from my drive (using `rclone`)
 - `setlists-pull`: Pulls only the setlists
@@ -270,6 +271,7 @@ All of these live in the `ai_vt_singer/` package.
 - `config.py`: `load_project()` — parses `config.toml` into a `Project` instance (requires a `[project]` section)
 - `_shortcuts.py`: Quick CLI shortcuts (drive pull/push, etc.)
 - `checks.py`: Various checks on database
+- `date_image.py`: Draws a date string onto a single image (the `date-image` command)
 - `detection.py`: Searches files matching regex patterns
 - `file_tags.py`: Manages tags for files (artists, titles, etc...)
 - `json_to_csv.py`: Transfers the data from new batch JSON to the database
